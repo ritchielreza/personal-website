@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Faculty+Glyphic&display=swap');
+@import "tailwindcss";
+@import "basecoat-css/vega";
+
+@theme {
+  --font-sans: "Faculty Glyphic", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}

@@ -1,0 +1,26 @@
+{
+  "name": "personal-website",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:tailwindcss": "tailwindcss -i main.css -o public/output.css --watch",
+    "dev:eleventy": "eleventy --serve --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@tailwindcss/cli": "^4.3.5",
+    "basecoat-css": "^1.2.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
