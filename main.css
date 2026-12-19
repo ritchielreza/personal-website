@@ -180,14 +180,38 @@
   * {
     @apply border-border outline-ring/50;
   }
+  
+  /* From: https://www.a11yproject.com/posts/how-to-hide-content/ */
+  .visually-hidden {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  h1 {
+    @apply text-3xl font-bold;
+  }
+  h2 {
+    @apply text-2xl font-bold;
+  }
+  h3 {
+    @apply text-xl font-bold;
+  }
+
   body {
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);
-  }
-}
 
-@layer base {
-  header {
-    @apply m-4;
+    * {
+      @apply m-4;
+    }
+  }
+
+  a {
+    margin: 0;
   }
 }

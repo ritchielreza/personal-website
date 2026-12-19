@@ -1,16 +1,49 @@
----
-title: Ritchiel Reza | Personal Website
----
-
 <!doctype html>
-<html class="dark">
+<html lang="{{ metadata.language }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem("themeMode");
+          if (stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (_) {}
+      })();
+    </script>
     <link href="/public/output.css" rel="stylesheet" />
-    <title>{{ title }}</title>
+    {% if title %}
+      <title>{{ title }}</title>
+    {% else %}
+      <title>{{ metadata.title }}</title>
+    {% endif %}
+
+    {% if description %}
+      <meta name="description" content="{{ description }}" />
+    {% else %}
+      <meta name="description" content="{{ metadata.description }}" />
+    {% endif %}
   </head>
   <body>
+    <header>
+      <a href="/" class="font-bold">{{ metadata.title }}</a>
+
+      {% comment %}
+      Read more about `eleventy-navigation` at https://www.11ty.dev/docs/plugins/navigation/
+      {% endcomment %}
+      <nav>
+        <h2 class="visually-hidden">Top level navigation menu</h2>
+        <ul class="nav">
+          {%- for entry in collections.all | eleventyNavigation %}
+            <li class="nav-item">
+              <a href="{{ entry.url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title }}</a>
+            </li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </header>
     {{ content }}
   </body>
 </html>
